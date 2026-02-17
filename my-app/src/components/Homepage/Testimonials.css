@@ -1,0 +1,529 @@
+:root {
+    --primary-blue: #2563EB;
+    --primary-yellow: #F59E0B;
+    --dark-blue: #1E40AF;
+    --light-blue: #DBEAFE;
+    --dark-yellow: #D97706;
+    --light-yellow: #FEF3C7;
+    --text-dark: #1F2937;
+    --text-light: #6B7280;
+    --white: #FFFFFF;
+  }
+  
+  .testimonials-section {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #F0F9FF 0%, #FFFBEB 100%);
+    padding: 100px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  /* Background Elements */
+  .bg-element {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.2;
+    z-index: 0;
+  }
+  
+  .bg-element-1 {
+    width: 500px;
+    height: 500px;
+    background: var(--primary-blue);
+    top: -150px;
+    left: -150px;
+    animation: floatSlow 25s ease-in-out infinite;
+  }
+  
+  .bg-element-2 {
+    width: 400px;
+    height: 400px;
+    background: var(--primary-yellow);
+    bottom: -100px;
+    right: -100px;
+    animation: floatSlow 30s ease-in-out infinite reverse;
+  }
+  
+  @keyframes floatSlow {
+    0%, 100% {
+      transform: translate(0, 0) rotate(0deg);
+    }
+    50% {
+      transform: translate(50px, 50px) rotate(180deg);
+    }
+  }
+  
+  .testimonials-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+  
+  /* Header */
+  .testimonials-header {
+    text-align: center;
+    margin-bottom: 50px;
+    animation: fadeInDown 1s ease-out;
+  }
+  
+  .testimonials-title {
+    font-size: 56px;
+    font-weight: 800;
+    color: var(--text-dark);
+    margin: 0 0 20px 0;
+    line-height: 1.2;
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+    letter-spacing: -1px;
+  }
+  
+  .title-gradient {
+    /* background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-yellow) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text; */
+    color: #2563EB;
+  }
+  
+  .testimonials-subtitle {
+    font-size: 18px;
+    color: var(--text-light);
+    max-width: 650px;
+    margin: 0 auto;
+    line-height: 1.8;
+    font-family: 'Open Sans', 'Segoe UI', sans-serif;
+  }
+  
+  /* Content Wrapper */
+  .testimonials-content-wrapper {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+  }
+
+  /* Navigation Buttons */
+  .nav-buttons-top {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    position: sticky;
+    top: 350px;
+    margin-top: 40px;
+    flex-shrink: 0;
+    animation: fadeIn 1s ease-out 0.3s backwards;
+    z-index: 10;
+  }
+  
+  .nav-btn {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: transparent;
+    border: 1.5px solid rgba(37, 99, 235, 0.2);
+    color: var(--primary-blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 12px rgba(37, 99, 235, 0.1);
+  }
+
+  .nav-btn svg {
+    width: 28px;
+    height: 28px;
+    transition: transform 0.3s ease;
+    display: block;
+    stroke-width: 2.8;
+  }
+  
+  .nav-btn:hover {
+    background: rgba(37, 99, 235, 0.95);
+    color: white;
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 6px 24px rgba(37, 99, 235, 0.25);
+    border-color: rgba(37, 99, 235, 0.3);
+  }
+
+  .nav-btn:hover svg {
+    transform: scale(1.1);
+  }
+  
+  .nav-btn:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  /* Right button positioning */
+  .nav-btn-right {
+    position: sticky;
+    top: 350px;
+    margin-top: 40px;
+    align-self: flex-start;
+  }
+  
+  /* Grid Layout */
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    margin-bottom: 50px;
+    flex: 1;
+  }
+  
+  /* Review Card */
+  .review-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border-radius: 20px;
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    padding: 28px;
+    box-shadow: 
+      0 10px 40px rgba(37, 99, 235, 0.08),
+      0 2px 8px rgba(0, 0, 0, 0.04);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    opacity: 0;
+    animation: fadeInUp 0.6s ease-out forwards;
+  }
+  
+  .review-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 
+      0 20px 60px rgba(37, 99, 235, 0.15),
+      0 5px 15px rgba(0, 0, 0, 0.08);
+    border-color: rgba(37, 99, 235, 0.3);
+  }
+  
+  /* Card Header - Profile */
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  
+  .profile-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid white;
+    box-shadow: 0 4px 15px rgba(37, 99, 235, 0.2);
+    flex-shrink: 0;
+  }
+  
+  .avatar-circle {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 700;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+  }
+  
+  .profile-details {
+    flex: 1;
+  }
+  
+  .profile-name {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin: 0 0 4px 0;
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+  }
+  
+  .profile-role {
+    font-size: 14px;
+    color: var(--text-light);
+    margin: 0;
+    font-family: 'Open Sans', 'Segoe UI', sans-serif;
+  }
+  
+  /* Rating */
+  .card-rating {
+    display: flex;
+    gap: 4px;
+  }
+  
+  /* Review Text */
+  .card-review {
+    flex: 1;
+  }
+  
+  .review-text {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--text-dark);
+    margin: 0;
+    font-family: 'Open Sans', 'Segoe UI', sans-serif;
+  }
+  
+  /* Images Grid */
+  .card-images {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  
+  .image-wrapper {
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--light-blue);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    transition: transform 0.3s ease;
+    aspect-ratio: 5/3;
+  }
+  
+  .image-wrapper:hover {
+    transform: scale(1.05);
+  }
+  
+  .review-img {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  
+  /* Decorative Gradient */
+  .card-gradient {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100px;
+    height: 100px;
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.15) 0%, transparent 100%);
+    border-radius: 0 20px 0 100%;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+  
+  .review-card:hover .card-gradient {
+    opacity: 1;
+  }
+  
+  /* Pagination Dots */
+  .pagination-dots {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    animation: fadeIn 0.8s ease-out 0.5s backwards;
+  }
+  
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(37, 99, 235, 0.3);
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    padding: 0;
+  }
+  
+  .dot:hover {
+    background: rgba(37, 99, 235, 0.6);
+    transform: scale(1.2);
+  }
+  
+  .dot-active {
+    background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-yellow) 100%);
+    width: 28px;
+    border-radius: 5px;
+  }
+  
+  /* Animations */
+  @keyframes fadeInDown {
+    from {
+      opacity: 0;
+      transform: translateY(-30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  
+  /* Responsive Design */
+  @media (max-width: 1200px) {
+    .testimonials-content-wrapper {
+      gap: 20px;
+    }
+
+    .nav-buttons-top {
+      top: 160px;
+      margin-top: 30px;
+    }
+
+    .nav-btn-right {
+      top: 160px;
+      margin-top: 30px;
+    }
+
+    .nav-btn {
+      width: 50px;
+      height: 50px;
+    }
+
+    .nav-btn svg {
+      width: 32px;
+      height: 32px;
+    }
+
+    .testimonials-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+
+    .review-card:nth-child(3) {
+      grid-column: 1 / -1;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .testimonials-content-wrapper {
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .nav-buttons-top {
+      position: static;
+      flex-direction: row;
+      justify-content: center;
+      width: 100%;
+      margin-top: 0;
+      top: auto;
+    }
+
+    .nav-btn-right {
+      position: static;
+      margin-top: 0;
+      top: auto;
+    }
+    .testimonials-section {
+      padding: 60px 20px;
+    }
+  
+    .testimonials-header {
+      margin-bottom: 40px;
+    }
+  
+    .testimonials-title {
+      font-size: 40px;
+    }
+  
+    .testimonials-subtitle {
+      font-size: 16px;
+    }
+
+    .nav-btn {
+      width: 48px;
+      height: 48px;
+    }
+
+    .nav-btn svg {
+      width: 32px;
+      height: 32px;
+    }
+
+    .testimonials-grid {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+  
+    .review-card:nth-child(3) {
+      grid-column: auto;
+      max-width: none;
+    }
+  
+    .review-card {
+      padding: 24px;
+    }
+  
+    .profile-avatar {
+      width: 55px;
+      height: 55px;
+    }
+  
+    .avatar-circle {
+      font-size: 18px;
+    }
+  
+    .profile-name {
+      font-size: 18px;
+    }
+  
+    .profile-role {
+      font-size: 13px;
+    }
+  
+    .review-text {
+      font-size: 14px;
+    }
+  
+    .card-images {
+      gap: 10px;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .testimonials-title {
+      font-size: 32px;
+    }
+  
+    .testimonials-subtitle {
+      font-size: 15px;
+    }
+  
+    .review-card {
+      padding: 20px;
+    }
+  
+    .card-header {
+      gap: 12px;
+    }
+  
+    .profile-avatar {
+      width: 50px;
+      height: 50px;
+    }
+  
+    .avatar-circle {
+      font-size: 16px;
+    }
+  
+    .card-images {
+      grid-template-columns: 1fr;
+    }
+  }

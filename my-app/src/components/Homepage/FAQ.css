@@ -1,0 +1,248 @@
+.faqs-section {
+  padding: 50px 10px;
+  background: #ffffff;
+  position: relative;
+}
+
+.faqs-container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.faqs-content {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 50px;
+  align-items: flex-start;
+}
+
+/* Left Side - Header */
+.faqs-header {
+  position: sticky;
+  top: 120px;
+}
+
+.faqs-title {
+  font-size: 48px;
+  font-weight: 800;
+  color: #111827;
+  margin: 0 0 24px 0;
+  line-height: 1.2;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  letter-spacing: -0.5px;
+}
+
+.faqs-description {
+  font-size: 18px;
+  color: #6b7280;
+  line-height: 1.7;
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+}
+
+/* Right Side - Questions List */
+.faqs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.faq-item {
+  background: #f3f4f6;
+  border-radius: 12px;
+  padding: 10px 10px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+
+.faq-item:hover {
+  background: #e5e7eb;
+  border-color: rgba(245, 158, 11, 0.2);
+}
+
+.faq-item.faq-open {
+  background: #ffffff;
+  border-color: #f59e0b;
+  box-shadow: 0 4px 20px rgba(245, 158, 11, 0.1);
+}
+
+.faq-question-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.faq-question {
+  font-size: 18px;
+  font-weight: 600;
+  color: #111827;
+  margin: 0;
+  line-height: 1.5;
+  flex: 1;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+}
+
+.faq-toggle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #f59e0b;
+  border: none;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.3);
+}
+
+.faq-toggle:hover {
+  background: #d97706;
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4);
+}
+
+.faq-toggle:active {
+  transform: scale(0.95);
+}
+
+.faq-toggle svg {
+  width: 28px;
+  height: 28px;
+  stroke: currentColor;
+  display: block;
+}
+
+.faq-toggle-open {
+  background: #d97706;
+}
+
+.faq-answer {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #e5e7eb;
+  animation: fadeInDown 0.3s ease-out;
+}
+
+.faq-answer p {
+  font-size: 16px;
+  color: #4b5563;
+  line-height: 1.8;
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+}
+
+/* Animations */
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .faqs-content {
+    gap: 60px;
+  }
+
+  .faqs-title {
+    font-size: 42px;
+  }
+}
+
+@media (max-width: 968px) {
+  .faqs-section {
+    padding: 80px 20px;
+  }
+
+  .faqs-content {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+
+  .faqs-header {
+    position: static;
+    text-align: center;
+  }
+
+  .faqs-title {
+    font-size: 36px;
+  }
+
+  .faqs-description {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .faqs-section {
+    padding: 60px 20px;
+  }
+
+  .faqs-title {
+    font-size: 32px;
+  }
+
+  .faqs-description {
+    font-size: 15px;
+  }
+
+  .faq-item {
+    padding: 20px 24px;
+  }
+
+  .faq-question {
+    font-size: 16px;
+  }
+
+  .faq-toggle {
+    width: 44px;
+    height: 44px;
+  }
+
+  .faq-toggle svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .faq-answer p {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .faqs-title {
+    font-size: 28px;
+  }
+
+  .faq-item {
+    padding: 18px 20px;
+  }
+
+  .faq-question-wrapper {
+    gap: 16px;
+  }
+
+  .faq-question {
+    font-size: 15px;
+  }
+
+  .faq-toggle {
+    width: 40px;
+    height: 40px;
+  }
+
+  .faq-toggle svg {
+    width: 24px;
+    height: 24px;
+  }
+}

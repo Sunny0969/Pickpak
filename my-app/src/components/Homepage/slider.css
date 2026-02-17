@@ -1,0 +1,112 @@
+.slider-wrapper {
+  width: 100%;
+  overflow: hidden;
+  padding: 30px 0;
+  background: linear-gradient(180deg, #fafbff, #f3f6ff);
+}
+
+/* slider row */
+.slider {
+  width: 100%;
+  overflow: hidden;
+  margin: 20px 0;
+}
+
+/* moving track */
+.slide-track {
+  display: flex;
+  width: max-content;
+  animation: scroll 40s linear infinite;
+}
+
+/* pause motion on hover */
+/* .slider:hover .slide-track {
+  animation-play-state: paused;
+} */
+
+/* card */
+.slide-card {
+  width: 200px;
+  height: 120px;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 20px;
+  padding: 15px;
+  border-radius: 18px;
+  background: linear-gradient(white, white) padding-box,
+              linear-gradient(135deg, #6ea8ff, #b692ff) border-box;
+  border: 2px solid transparent;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+  transition: 
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    filter 0.35s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* glow aura */
+.slide-card::after {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: radial-gradient(circle, rgba(120,140,255,0.15), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.slide-card:hover::after {
+  opacity: 1;
+}
+
+/* shine sweep animation */
+.slide-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 80%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,0.55),
+    transparent
+  );
+  transform: skewX(-25deg);
+  transition: left 0.7s ease;
+}
+
+.slide-card:hover::before {
+  left: 140%;
+}
+
+/* image */
+.slide-card img {
+  width: 150px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 12px;
+  transition: 
+    transform 0.4s ease,
+    filter 0.4s ease;
+}
+
+/* image zoom + color pop */
+.slide-card:hover img {
+  transform: scale(1.12) rotate(1deg);
+  filter: saturate(1.2) contrast(1.05);
+}
+
+
+/* seamless continuous move */
+@keyframes scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-33.33%);
+  }
+}

@@ -1,0 +1,240 @@
+/* SECTION BG */
+.fulfillment-section {
+  padding: 40px 20px 0px;
+  background: transparent;
+  margin-top: -220px;
+  position: relative;
+  z-index: 10;
+}
+
+/* CARD */
+.fulfillment-card {
+  max-width: 1100px;
+  margin: auto;
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 0;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+  overflow: hidden;
+  animation: cardIn 0.6s ease;
+  border: 1px solid #e5e7eb;
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(30px);}
+  to { opacity: 1; transform: translateY(0);}
+}
+
+/* VECTOR DECOR */
+
+.fulfillment-vector {
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 180px;
+  height: 180px;
+  background: radial-gradient(circle, #dbeafe, transparent 70%);
+  border-radius: 50%;
+  animation: float 6s infinite ease-in-out;
+}
+
+@keyframes float {
+  0% { transform: translateY(0);}
+  50% { transform: translateY(18px);}
+  100% { transform: translateY(0);}
+}
+
+/* HEADER */
+.fulfillment-header {
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 50%, #fcd34d 100%);
+  padding: 32px 36px;
+  border-radius: 24px 24px 0 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.fulfillment-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.2) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.fulfillment-title {
+  font-size: 36px;
+  margin: 0;
+  font-weight: 800;
+  color: #111827;
+  position: relative;
+  z-index: 1;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  letter-spacing: -0.5px;
+}
+
+.fulfillment-sub {
+  margin-top: 24px;
+  color: #6b7280;
+  font-size: 18px;
+  padding: 0 36px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+}
+
+/* GRID */
+
+.fulfillment-grid {
+  margin-top: 32px;
+  padding: 0 36px 48px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+/* BUTTON */
+
+.fulfillment-btn {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 18px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 100px;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.2);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+}
+
+.fulfillment-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.fulfillment-btn:hover::before {
+  opacity: 1;
+}
+
+/* hover animation */
+.fulfillment-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,0.25),
+    transparent
+  );
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+}
+
+.fulfillment-btn:hover::after {
+  transform: translateX(100%);
+}
+
+.fulfillment-btn:hover {
+  background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.35);
+}
+
+.fulfillment-btn:active {
+  transform: translateY(-2px);
+}
+
+.btn-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  color: white;
+  transition: transform 0.3s ease;
+}
+
+.fulfillment-btn:hover .btn-icon {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.btn-text {
+  position: relative;
+  z-index: 1;
+  line-height: 1.4;
+  text-align: center;
+}
+
+/* ---------------- */
+/* RESPONSIVE */
+/* ---------------- */
+
+@media (max-width: 1000px) {
+  .fulfillment-grid {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 0 24px 40px;
+  }
+
+  .fulfillment-header {
+    padding: 28px 24px;
+  }
+
+  .fulfillment-title {
+    font-size: 32px;
+  }
+
+  .fulfillment-sub {
+    padding: 0 24px;
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 600px) {
+  .fulfillment-header {
+    padding: 24px 20px;
+  }
+
+  .fulfillment-grid {
+    grid-template-columns: 1fr;
+    padding: 0 20px 36px;
+    gap: 12px;
+  }
+
+  .fulfillment-title {
+    font-size: 28px;
+  }
+
+  .fulfillment-sub {
+    font-size: 16px;
+    padding: 0 20px;
+    margin-top: 20px;
+  }
+
+  .fulfillment-btn {
+    min-height: 90px;
+    padding: 16px 18px;
+    font-size: 14px;
+  }
+
+  .btn-icon {
+    width: 28px;
+    height: 28px;
+  }
+}
