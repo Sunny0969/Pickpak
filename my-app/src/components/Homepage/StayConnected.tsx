@@ -1,4 +1,4 @@
-import './StayConnected.css';
+import './Stayconnected.css';
 
 const StayConnected = () => {
   const services = [
